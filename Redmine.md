@@ -30,8 +30,10 @@ The script ensures necessary compilers, libraries, the MySQL server, Apache, and
 sudo apt-get install -y sudo vim build-essential libyaml-dev \
 	default-mysql-server default-mysql-client libmariadb-dev \
 	imagemagick libmagickwand-dev \
-	apache2 libapache2-mod-passenger
+	apache2 libapache2-mod-passenger \
+	ruby ruby-dev bundler
 ```
+
 ### 2. Disable IPv6 (Optional)
 
 To ensure consistent network behavior (often required in older setups), the script disables IPv6 for all network interfaces.
@@ -44,7 +46,7 @@ sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
 
 ### 3. Install Ruby from Source
 
-The specified Ruby version (`$RUBY_VERSION`) is downloaded, compiled, and installed system-wide.
+If you don't want to install the **apt `ruby` packages** from the first step, just compile from sources. The specified Ruby version (`$RUBY_VERSION`) is downloaded, compiled, and installed system-wide.
 
 ```bash
 # Download and extract Ruby
