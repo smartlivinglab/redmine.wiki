@@ -35,7 +35,6 @@ sudo apt-get install -y sudo vim build-essential libyaml-dev \
 ### 2. Disable IPv6 (Optional)
 
 To ensure consistent network behavior (often required in older setups), the script disables IPv6 for all network interfaces.
-Bash
 
 ```bash
 sudo sysctl -w net.ipv6.conf.all.disable_ipv6=1
@@ -45,8 +44,7 @@ sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
 
 ### 3. Install Ruby from Source
 
-The specified Ruby version ($RUBY_VERSION) is downloaded, compiled, and installed system-wide.
-Bash
+The specified Ruby version (`$RUBY_VERSION`) is downloaded, compiled, and installed system-wide.
 
 ```bash
 # Download and extract Ruby
@@ -64,8 +62,7 @@ cd .. & rm -rf ruby-$RUBY_VERSION.tar.gz
 
 ### 4. Configure MySQL Database
 
-A dedicated database ($MYSQL_DB) and user ($MYSQL_USER) are created for Redmine, and necessary permissions are granted.
-Bash
+A dedicated database (`$MYSQL_DB`) and user (`$MYSQL_USER`) are created for Redmine, and necessary permissions are granted.
 
 ```bash
 sudo mysql -e "CREATE DATABASE $MYSQL_DB CHARACTER SET utf8mb4; 
@@ -76,8 +73,7 @@ sudo mysql -e "CREATE DATABASE $MYSQL_DB CHARACTER SET utf8mb4;
 
 ### 5. Deploy Redmine Files
 
-Redmine is downloaded, extracted to $REDMINE_DIR/redmine, and the database configuration file is created.
-Bash
+Redmine is downloaded, extracted to `$REDMINE_DIR/redmine`, and the database configuration file is created.
 
 ```bash
 # Download and extract Redmine
@@ -102,8 +98,7 @@ echo "production:
 
 ### 6. Set Permissions and Install Gems
 
-Permissions are set to allow the web server user (www-data) and the current user to access the Redmine directory. Required Ruby gems are installed via Bundler.
-Bash
+Permissions are set to allow the web server user (`www-data`) and the current user to access the `redmine` directory. Required Ruby gems are installed via Bundler.
 
 ```bash
 # Set ownership and permissions
@@ -120,7 +115,6 @@ sudo bundle install
 ### 7. Initialize Database and Application
 
 The application's secret token is generated, and the database schema is created via migration.
-Bash
 
 ```bash
 sudo bundle exec rake generate_secret_token
@@ -129,8 +123,7 @@ sudo RAILS_ENV=production bundle exec rake db:migrate
 
 ### 8. Configure Apache Virtual Host
 
-A new virtual host configuration is created for Redmine, running under the redmine.plan.eu domain and using the Passenger module.
-Bash
+A new virtual host configuration is created for Redmine, running under the **redmine.plan.eu** domain and using the Passenger module.
 
 ```bash
 # Configuration written to /etc/apache2/sites-available/redmine.conf
@@ -155,7 +148,6 @@ echo "<VirtualHost *:80>
 ### 9. Enable Site and Restart Apache
 
 The Passenger module and the new site are enabled, the default site is disabled, and Apache is restarted to load the Redmine application.
-Bash
 
 ```bash
 sudo a2enmod passenger
