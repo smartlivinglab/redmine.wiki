@@ -6,7 +6,7 @@ Setting this up involves three main components:
 2.  **A GUI Tool (like `phpLDAPadmin`)**: A web-based application you'll use to add, remove, and manage those users in OpenLDAP.
 3.  **Redmine**: Your project management tool, which you'll configure to check logins against your OpenLDAP server.
 
-This guide uses **Ubuntu** as the server example, as it's a very common and straightforward setup.
+This guide uses **Debian** as the server example, as it's a very common and straightforward setup.
 
 ---
 
@@ -31,7 +31,7 @@ First, you need to set up the central directory and the graphical tool to manage
     ```
     This will launch a text-based wizard. Here are the most important questions and recommended answers:
     * **Omit OpenLDAP server configuration?** -> **No**
-    * **DNS domain name?** -> This is crucial. It creates your "Base DN" (Base Distinguished Name). If your company is `example.com`, you can enter `example.com`. This will create a Base DN of `dc=example,dc=com`.
+    * **DNS domain name?** -> This is crucial. It creates your "Base DN" (Base Distinguished Name). If your company is `example.com`, you can enter `example.com`. This will create a Base DN of `dc=redmine,dc=com`.
     * **Organization name?** -> Enter your organization's name (e.g., `Example Inc`).
     * **Administrator password?** -> Re-enter the master password you created during installation.
     * **Database backend?** -> **MDB** is the modern default.
@@ -47,12 +47,12 @@ First, you need to set up the central directory and the graphical tool to manage
     * Find the line that starts with `$servers->setValue('server','base',array...` and set it to the Base DN you just created.
         ```php
         // Replace 'dc=example,dc=com' with what you set up
-        $servers->setValue('server','base',array('dc=example,dc=com'));
+        $servers->setValue('server','base',array('dc=redmine,dc=com'));
         ```
     * Find the line `$servers->setValue('login','bind_id',...` and configure your admin login. This tells `phpLDAPadmin` what to use as the admin username.
         ```php
         // Replace 'dc=example,dc=com' with your Base DN
-        $servers->setValue('login','bind_id','cn=admin,dc=example,dc=com');
+        $servers->setValue('login','bind_id','cn=admin,dc=redmine,dc=com');
         ```
     * Save the file (Ctrl+O, Enter) and exit (Ctrl+X).
 
@@ -60,7 +60,7 @@ First, you need to set up the central directory and the graphical tool to manage
     You can now access the web interface by going to `http://your-server-ip/phpldapadmin`.
 
     * Click "Login" on the left.
-    * Your "Login DN" should be pre-filled: `cn=admin,dc=example,dc=com`
+    * Your "Login DN" should be pre-filled: `cn=admin,dc=redmine,dc=com`
     * Enter the LDAP **administrator password** you created in step 2.
 
 ---
@@ -70,7 +70,7 @@ First, you need to set up the central directory and the graphical tool to manage
 Now that you're logged into `phpLDAPadmin`, you need to create the "folders" (Organizational Units or OUs) to store your users and groups.
 
 1.  **Create an OU for Users**:
-    * In the left-hand tree, click on your Base DN (e.g., `dc=example,dc=com`).
+    * In the left-hand tree, click on your Base DN (`dc=redmine,dc=com`).
     * Click "**Create a child entry**".
     * Select the "**Generic: Organizational Unit**" template.
     * For "ou", type `users` and click "**Create Object**".
@@ -107,9 +107,9 @@ The final step is to tell Redmine (which I assume you have installed) to use thi
 
 #### General Settings
 * **Name**: `My Company LDAP` (or anything you want)
-* **Host**: `localhost` (or `127.0.0.1`, since it's on the same server)
+* **Host**: `<server-ip>`
 * **Port**: `389`
-* **Base DN**: `dc=example,dc=com` (Use the one you created)
+* **Base DN**: `dc=redmine,dc=com` (Use the one you created)
 * **On-the-fly user creation**: **Check this box.** This is the magic part. It automatically creates a Redmine profile for a user the first time they successfully log in.
 
 #### Attributes (Tell Redmine what to call things)
