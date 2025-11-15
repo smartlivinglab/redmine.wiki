@@ -31,7 +31,7 @@ sudo apt-get install -y sudo vim build-essential libyaml-dev \
 	default-mysql-server default-mysql-client libmariadb-dev \
 	imagemagick libmagickwand-dev \
 	apache2 libapache2-mod-passenger
-
+```
 ### 2. Disable IPv6 (Optional)
 
 To ensure consistent network behavior (often required in older setups), the script disables IPv6 for all network interfaces.
