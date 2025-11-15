@@ -46,7 +46,7 @@ sudo sysctl -w net.ipv6.conf.lo.disable_ipv6=1
 
 ### 3. Install Ruby from Source
 
-If you don't want to install the **apt `ruby` packages** from the first step, just compile from sources. The specified Ruby version (`$RUBY_VERSION`) is downloaded, compiled, and installed system-wide.
+If you don't want to install the **apt `ruby` packages** from the first step, just compile from sources. The specified `$RUBY_VERSION` is downloaded, compiled, and installed system-wide.
 
 ```bash
 # Download and extract Ruby
