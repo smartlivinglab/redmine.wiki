@@ -10,7 +10,7 @@ This guide uses **Ubuntu** as the server example, as it's a very common and stra
 
 ---
 
-### 🏛️ Part 1: Install OpenLDAP and phpLDAPadmin (The Server & GUI)
+### 🏛️ Install OpenLDAP and phpLDAPadmin (The Server & GUI)
 
 First, you need to set up the central directory and the graphical tool to manage it.
 
@@ -65,7 +65,7 @@ First, you need to set up the central directory and the graphical tool to manage
 
 ---
 
-### 👥 Part 2: Create Users and Groups via the GUI
+### 👥 Create Users and Groups via the GUI
 
 Now that you're logged into `phpLDAPadmin`, you need to create the "folders" (Organizational Units or OUs) to store your users and groups.
 
@@ -96,7 +96,7 @@ You now have a user (`jdoe`) stored in your central OpenLDAP directory.
 
 ---
 
-### ⚙️ Part 3: Configure Redmine to Use OpenLDAP
+## ⚙️ Configure Redmine to Use OpenLDAP
 
 The final step is to tell Redmine (which I assume you have installed) to use this new OpenLDAP server for authentication.
 
@@ -120,7 +120,7 @@ The final step is to tell Redmine (which I assume you have installed) to use thi
 
 Click "**Create**".
 
-### ✅ Part 4: Test the Integration
+### ✅ Test the Integration
 
 You're all set! To test it:
 
