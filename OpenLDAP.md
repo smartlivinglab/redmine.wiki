@@ -46,12 +46,10 @@ First, you need to set up the central directory and the graphical tool to manage
         ```
     * Find the line that starts with `$servers->setValue('server','base',array...` and set it to the Base DN you just created.
         ```php
-        // Replace 'dc=example,dc=com' with what you set up
         $servers->setValue('server','base',array('dc=redmine,dc=com'));
         ```
     * Find the line `$servers->setValue('login','bind_id',...` and configure your admin login. This tells `phpLDAPadmin` what to use as the admin username.
         ```php
-        // Replace 'dc=example,dc=com' with your Base DN
         $servers->setValue('login','bind_id','cn=admin,dc=redmine,dc=com');
         ```
     * Save the file (Ctrl+O, Enter) and exit (Ctrl+X).
