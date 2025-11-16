@@ -80,7 +80,15 @@ Now that you're logged into `phpLDAPadmin`, you need to create the "folders" (Or
     * Repeat the process above, but name the OU `groups`.
     * You should now see `ou=users` and `ou=groups` in the tree on the left.
 
-3.  **Create Your First User**:
+3.  **Create Group**
+    * Click on 'ou=groups' entry in the tree.
+    * Click "**Create a child entry**".
+    * Select the "**Generic: Posix Group**" template.
+    * Fill out the form:
+        * **Group**: Group Name (`redmine`)
+    * Click "**Create Object**", then "**Commit**".
+
+4.  **Create Your First User**:
     * Click on your new `ou=users` entry in the tree.
     * Click "**Create a child entry**".
     * Select the "**Generic: User Account**" template.
